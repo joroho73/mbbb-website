@@ -19,8 +19,10 @@ content:
 
     view:
       primary: title
-      sort: date
-      order: asc
+      sort: [date]
+      default:
+        sort: date
+        order: asc
 
     fields:
       - name: title
@@ -92,8 +94,10 @@ content:
 
     view:
       primary: reviewer
-      sort: date
-      order: desc
+      sort: [date]
+      default:
+        sort: date
+        order: desc
 
     fields:
       - name: reviewer
@@ -141,8 +145,9 @@ content:
 
     view:
       primary: title
-      sort: title
-      order: asc
+      default:
+        sort: title
+        order: asc
 
     fields:
       - name: title
