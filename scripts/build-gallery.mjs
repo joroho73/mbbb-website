@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import sharp from "sharp";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
 
@@ -147,10 +148,36 @@ async function buildGallery() {
   const filenames = new Set(photos.map(photo => photo.file));
 
   for (const filename of filenames) {
-    await fs.copyFile(
-      path.join(root, "assets/gallery", filename),
-      path.join(stageDirectory, "assets/gallery", filename)
-    );
+    const source = path.join(root, "assets/gallery", filename);
+    const target = path.join(stageDirectory, "assets/gallery", filename);
+
+    try {
+      const image = sharp(source)
+        .rotate()
+        .resize({
+          width: 1600,
+          height: 1600,
+          fit: "inside",
+          withoutEnlargement: true
+        });
+
+      switch (path.extname(filename).toLowerCase()) {
+        case ".jpg":
+        case ".jpeg":
+          image.jpeg({ quality: 78, mozjpeg: true });
+          break;
+        case ".webp":
+          image.webp({ quality: 78 });
+          break;
+        case ".png":
+          image.png({ compressionLevel: 9 });
+          break;
+      }
+
+      await image.toFile(target);
+    } catch (error) {
+      throw new Error(`Could not resize "${filename}": ${error.message}`);
+    }
   }
 }
 
