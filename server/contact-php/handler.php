@@ -119,7 +119,7 @@ try {
     $mail->Timeout = 15;
     $mail->Timelimit = 30;
     $mail->CharSet = 'UTF-8';
-    $mail->setFrom($config['MAIL_FROM'], 'MMBB Website');
+    $mail->setFrom($config['MAIL_FROM'], 'MBBB Website');
     $mail->addAddress($config['MAIL_TO']);
     $mail->addReplyTo($data['email']);
     $name = preg_replace('/\s+/u', ' ', $data['first-name'] . ' ' . $data['last-name']);
